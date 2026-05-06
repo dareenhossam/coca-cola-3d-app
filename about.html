@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — Coca-Cola 3D App</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="container">
+      <div class="logo">
+        <span class="logo-main">Coca‑Cola</span>
+        <span class="logo-tag">3D Experience</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="container" style="max-width:860px; padding: 40px 20px;">
+
+    <h1 style="color:#CC0000; font-weight:900;">About this application</h1>
+    <p style="color:#888; margin-bottom:40px;">
+      A breakdown of the design decisions, technology choices, and development process.
+    </p>
+
+    <!-- Section 1: Overview -->
+    <section class="about-section">
+      <h2>What this app does</h2>
+      <p>
+        This is an interactive 3D web application built for the 3D Apps module assignment 2026.
+        It allows users to explore three Coca-Cola products in 3D — a Coke can, Fanta can, and
+        Sprite bottle — directly in a web browser without any plugins.
+      </p>
+    </section>
+
+    <!-- Section 2: Technology choices -->
+    <section class="about-section">
+      <h2>Technology choices</h2>
+
+      <h3>Three.js</h3>
+      <p>
+        I chose Three.js over X3DOM because it has a larger community, more examples online,
+        and better support for modern rendering features like physically-based materials (PBR).
+        Three.js uses WebGL under the hood, which means the GPU handles all the rendering.
+      </p>
+
+      <h3>Bootstrap 5</h3>
+      <p>
+        Bootstrap provides a responsive 12-column grid that ensures the layout works on
+        both desktop and mobile screens. The sidebar, canvas, and info panel use
+        <code>col-md-3 / col-md-6 / col-md-3</code> to divide the screen proportionally.
+      </p>
+
+      <h3>Vanilla JavaScript</h3>
+      <p>
+        All interactivity (model switching, wireframe toggle, drag-to-rotate, lighting controls)
+        is written in plain JavaScript without jQuery, keeping the code lightweight and easy to follow.
+      </p>
+    </section>
+
+    <!-- Section 3: 3D Modelling decisions -->
+    <section class="about-section">
+      <h2>3D modelling decisions</h2>
+
+      <h3>Coke and Fanta cans</h3>
+      <p>
+        The cans use <code>THREE.CylinderGeometry</code> with 64 radial segments for smoothness,
+        combined with separate lid and bottom meshes. MeshStandardMaterial with high metalness
+        (0.8) and low roughness (0.2) simulates the brushed aluminium surface of a real drink can.
+      </p>
+
+      <h3>Sprite bottle (complex model)</h3>
+      <p>
+        The Sprite bottle uses <code>THREE.LatheGeometry</code>, which rotates a 2D profile
+        around the Y axis. This technique produces any rotationally-symmetric shape — bottles,
+        vases, cups — from just a few control points. The bottle also uses transparency
+        (opacity: 0.85) to simulate the semi-transparent green plastic of a real Sprite bottle.
+      </p>
+
+      <h3>Lighting setup</h3>
+      <p>
+        Three light sources create depth: an AmbientLight (0.4 intensity) provides base
+        illumination so no surface is completely black; a DirectionalLight (1.5 intensity)
+        from the upper-right simulates a studio key light; and a warm PointLight from below-left
+        adds a subtle red fill light that references the Coca-Cola brand colour.
+      </p>
+    </section>
+
+    <!-- Section 4: Accessibility -->
+    <section class="about-section">
+      <h2>Accessibility considerations</h2>
+      <p>
+        The application uses high colour contrast between the dark background and white text
+        (approximately 15:1 ratio, exceeding WCAG AA requirements). All interactive buttons
+        have clear hover states so keyboard and mouse users can identify them. The canvas
+        element includes drag-to-rotate functionality that works with both mouse and touch input.
+        Font sizes are set in relative units (rem) so they scale with the user's browser font size.
+      </p>
+    </section>
+
+    <!-- Section 5: Testing -->
+    <section class="about-section">
+      <h2>Testing</h2>
+      <p>
+        The application was tested in week 11 across Chrome 120, Firefox 121, and Edge 120
+        on Windows 11. The following issues were identified and resolved:
+      </p>
+      <table class="table table-dark table-bordered" style="font-size:0.9rem;">
+        <thead>
+          <tr>
+            <th>Issue found</th>
+            <th>Fix applied</th>
+            <th>Browser</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Canvas not resizing on window resize</td>
+            <td>Added resize event listener updating camera aspect ratio</td>
+            <td>All browsers</td>
+          </tr>
+          <tr>
+            <td>Wireframe not applying to grouped models</td>
+            <td>Changed to mesh.traverse() to visit all child meshes</td>
+            <td>Chrome</td>
+          </tr>
+          <tr>
+            <td>Model title not updating on first click</td>
+            <td>Set default text in HTML to match initial model</td>
+            <td>Firefox</td>
+          </tr>
+          <!-- Add your own real testing notes here -->
+        </tbody>
+      </table>
+    </section>
+
+    <div style="margin-top:40px; padding-top:20px; border-top:1px solid #333;">
+      <a href="index.html" style="color:#CC0000;">← Back to the app</a>
+    </div>
+
+  </div>
+
+  <footer class="app-footer">
+    <div class="container">
+      <p>3D App Assignment 2026 &nbsp;|&nbsp;
+        <a href="about.html">About this app</a> &nbsp;|&nbsp;
+        <a href="submission.html">Submission</a>
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,243 @@
+/* ===== RESET & BASE ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #000;
+  color: #fff;
+  font-family: 'Segoe UI', sans-serif;
+  overflow: hidden; /* no scrollbars — full screen feel */
+  height: 100vh;
+  width: 100vw;
+}
+
+/* ===== FULL SCREEN CANVAS ===== */
+/* The 3D canvas fills the entire screen */
+#threejs-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0; /* sits behind everything else */
+}
+
+/* Three.js puts a <canvas> inside our div — make it fill the div */
+#threejs-container canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* ===== TOP BAR ===== */
+/* Floats over the 3D scene at the top */
+.top-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 40px;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.85), transparent);
+}
+
+/* The Coca-Cola logo text */
+.logo-main {
+  font-size: 1.8rem;
+  font-weight: 900;
+  font-style: italic;
+  color: #fff;
+  letter-spacing: -1px;
+  text-shadow: 0 0 30px rgba(204,0,0,0.6);
+}
+
+.logo-tag {
+  font-size: 0.65rem;
+  color: rgba(255,255,255,0.5);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  display: block;
+  margin-top: 2px;
+}
+
+/* Navigation links in the top bar */
+.top-nav {
+  display: flex;
+  gap: 24px;
+}
+
+.top-nav a {
+  color: rgba(255,255,255,0.6);
+  text-decoration: none;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+
+.top-nav a:hover {
+  color: #CC0000;
+}
+
+/* ===== PRODUCT SELECTOR ===== */
+/* Floats at the bottom centre of the screen */
+.product-selector {
+  position: fixed;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%); /* centres it perfectly */
+  z-index: 10;
+  display: flex;
+  gap: 12px;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(12px); /* frosted glass effect */
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 60px; /* pill shape */
+  padding: 10px 16px;
+}
+
+/* Each product button in the pill */
+.btn-product {
+  background: transparent;
+  border: none;
+  color: rgba(255,255,255,0.5);
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 10px 20px;
+  border-radius: 40px;
+  cursor: pointer;
+  transition: all 0.25s;
+  white-space: nowrap;
+}
+
+.btn-product:hover {
+  color: #fff;
+  background: rgba(204,0,0,0.3);
+}
+
+/* The currently selected product */
+.btn-product.active {
+  background: #CC0000;
+  color: #fff;
+  font-weight: 700;
+}
+
+/* ===== CONTROLS PANEL ===== */
+/* Floating pill on the right side */
+.controls-panel {
+  position: fixed;
+  right: 32px;
+  top: 50%;
+  transform: translateY(-50%); /* vertically centred */
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 20px;
+  padding: 16px 12px;
+}
+
+/* Each control button */
+.btn-control {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.15);
+  color: rgba(255,255,255,0.7);
+  font-size: 0.75rem;
+  letter-spacing: 0.5px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.btn-control:hover {
+  border-color: #CC0000;
+  color: #fff;
+  background: rgba(204,0,0,0.2);
+}
+
+.btn-control.active {
+  background: rgba(204,0,0,0.4);
+  border-color: #CC0000;
+  color: #fff;
+}
+
+/* ===== MODEL INFO ===== */
+/* Floating panel bottom left */
+.model-info {
+  position: fixed;
+  bottom: 40px;
+  left: 40px;
+  z-index: 10;
+  max-width: 320px;
+}
+
+.model-info h4 {
+  font-size: 2rem;
+  font-weight: 900;
+  color: #fff;
+  line-height: 1.1;
+  margin-bottom: 10px;
+  text-shadow: 0 2px 20px rgba(0,0,0,0.8);
+}
+
+.model-info p {
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.7;
+  text-shadow: 0 1px 10px rgba(0,0,0,0.9);
+}
+
+/* ===== FACTS PANEL ===== */
+/* Top right, below the nav */
+.facts-panel {
+  position: fixed;
+  top: 100px;
+  right: 130px;
+  z-index: 10;
+  max-width: 200px;
+}
+
+.facts-panel ul {
+  list-style: none;
+  padding: 0;
+}
+
+.facts-panel li {
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.45);
+  padding: 5px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  transition: color 0.2s;
+}
+
+.facts-panel li span {
+  color: #CC0000;
+  margin-right: 6px;
+}
+
+/* ===== RED GLOW BEHIND MODEL ===== */
+/* A subtle red glow effect centred on screen */
+.bg-glow {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(204,0,0,0.15) 0%, transparent 70%);
+  z-index: 1; /* above canvas, below UI */
+  pointer-events: none; /* clicks pass through this */
+  border-radius: 50%;
+}
